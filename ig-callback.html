@@ -1,0 +1,25 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instagram 승인 · 자동볼케이노</title>
+<style>
+body{margin:0;background:#0B0E17;color:#E9EDF6;font-family:-apple-system,'Segoe UI','Malgun Gothic',sans-serif;line-height:1.7;padding:36px 20px}
+.w{max-width:640px;margin:0 auto}h1{font-size:24px;margin:0 0 8px}p{color:#9AA4BF}
+textarea{width:100%;min-height:120px;font:13px/1.5 Consolas,monospace;background:#141926;color:#E9EDF6;border:1px solid #242C3F;border-radius:10px;padding:10px;box-sizing:border-box}
+button{margin-top:10px;background:#00D68F;color:#0B0E17;border:0;border-radius:10px;padding:12px 18px;font-weight:800;font-size:16px;width:100%}
+.bad{color:#ff8a8a}
+</style></head><body><div class="w">
+<h1 id="h">Instagram 승인 완료 · Approval received</h1>
+<p id="msg">아래 주소 전체를 복사해서 업로드 대행 운영자에게 보내 주세요. 이 페이지는 아무 데도 전송하지 않습니다.<br>
+Copy the full address below and send it to your upload service operator. This page does not send anything anywhere.</p>
+<textarea id="u" readonly></textarea>
+<button id="c">주소 복사 · Copy address</button>
+<p style="font-size:13px">승인은 Meta 비즈니스 설정(Meta Business Suite)의 연결된 앱·통합 메뉴나 Instagram 설정 → 웹사이트 권한 → 앱 및 웹사이트에서 언제든 철회할 수 있습니다.<br>
+You can revoke access at any time in Meta Business Suite settings (connected apps / integrations) or in Instagram → Settings → Website permissions → Apps and websites.</p>
+</div>
+<script>
+var q=new URLSearchParams(location.search);
+document.getElementById('u').value=location.href;
+if(q.get('error')){document.getElementById('h').textContent='Instagram 승인 안 됨 · Not approved';
+ document.getElementById('msg').innerHTML='<span class="bad">'+(q.get('error_description')||q.get('error_reason')||q.get('error'))+'</span><br>운영자에게 이 화면을 알려 주세요. Please tell the operator.';}
+document.getElementById('c').onclick=function(){var t=document.getElementById('u');t.select();
+ (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){document.getElementById('c').textContent='복사됨 · Copied';},function(){document.execCommand('copy');document.getElementById('c').textContent='복사됨 · Copied';});};
+</script></body></html>
